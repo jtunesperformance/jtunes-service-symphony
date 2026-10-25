@@ -5,3 +5,4 @@
 - [ ] Quote wizard + enquiry saved to Cloud
 - [ ] Vehicle data + Performance Lab (verified data only — needs owner-supplied figures)
 - [ ] Owner decisions: tax treatment, package price ($1,199 vs $1,299 in spec), Long-Term Health Check, contact details
+- [ ] Use Instagram poster (Audi) as page imagery + reflect its services
