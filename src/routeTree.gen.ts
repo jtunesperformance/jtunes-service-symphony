@@ -10,17 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CompatibilityRouteImport } from './routes/compatibility'
 import { Route as DiagnosticsRouteImport } from './routes/diagnostics'
 import { Route as DieselCommercialRouteImport } from './routes/diesel-commercial'
 import { Route as EconomyDrivabilityRouteImport } from './routes/economy-drivability'
 import { Route as EcuProgrammingRouteImport } from './routes/ecu-programming'
 import { Route as EcuTuningRouteImport } from './routes/ecu-tuning'
+import { Route as PerformanceLabRouteImport } from './routes/performance-lab'
+import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as SoundFeaturesRouteImport } from './routes/sound-features'
 import { Route as TcuTuningRouteImport } from './routes/tcu-tuning'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompatibilityRoute = CompatibilityRouteImport.update({
+  id: '/compatibility',
+  path: '/compatibility',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DiagnosticsRoute = DiagnosticsRouteImport.update({
@@ -48,6 +56,16 @@ const EcuTuningRoute = EcuTuningRouteImport.update({
   path: '/ecu-tuning',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PerformanceLabRoute = PerformanceLabRouteImport.update({
+  id: '/performance-lab',
+  path: '/performance-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuoteRoute = QuoteRouteImport.update({
+  id: '/quote',
+  path: '/quote',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SoundFeaturesRoute = SoundFeaturesRouteImport.update({
   id: '/sound-features',
   path: '/sound-features',
@@ -61,32 +79,41 @@ const TcuTuningRoute = TcuTuningRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/compatibility': typeof CompatibilityRoute
   '/diagnostics': typeof DiagnosticsRoute
   '/diesel-commercial': typeof DieselCommercialRoute
   '/economy-drivability': typeof EconomyDrivabilityRoute
   '/ecu-programming': typeof EcuProgrammingRoute
   '/ecu-tuning': typeof EcuTuningRoute
+  '/performance-lab': typeof PerformanceLabRoute
+  '/quote': typeof QuoteRoute
   '/sound-features': typeof SoundFeaturesRoute
   '/tcu-tuning': typeof TcuTuningRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/compatibility': typeof CompatibilityRoute
   '/diagnostics': typeof DiagnosticsRoute
   '/diesel-commercial': typeof DieselCommercialRoute
   '/economy-drivability': typeof EconomyDrivabilityRoute
   '/ecu-programming': typeof EcuProgrammingRoute
   '/ecu-tuning': typeof EcuTuningRoute
+  '/performance-lab': typeof PerformanceLabRoute
+  '/quote': typeof QuoteRoute
   '/sound-features': typeof SoundFeaturesRoute
   '/tcu-tuning': typeof TcuTuningRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/compatibility': typeof CompatibilityRoute
   '/diagnostics': typeof DiagnosticsRoute
   '/diesel-commercial': typeof DieselCommercialRoute
   '/economy-drivability': typeof EconomyDrivabilityRoute
   '/ecu-programming': typeof EcuProgrammingRoute
   '/ecu-tuning': typeof EcuTuningRoute
+  '/performance-lab': typeof PerformanceLabRoute
+  '/quote': typeof QuoteRoute
   '/sound-features': typeof SoundFeaturesRoute
   '/tcu-tuning': typeof TcuTuningRoute
 }
@@ -94,42 +121,54 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/compatibility'
     | '/diagnostics'
     | '/diesel-commercial'
     | '/economy-drivability'
     | '/ecu-programming'
     | '/ecu-tuning'
+    | '/performance-lab'
+    | '/quote'
     | '/sound-features'
     | '/tcu-tuning'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/compatibility'
     | '/diagnostics'
     | '/diesel-commercial'
     | '/economy-drivability'
     | '/ecu-programming'
     | '/ecu-tuning'
+    | '/performance-lab'
+    | '/quote'
     | '/sound-features'
     | '/tcu-tuning'
   id:
     | '__root__'
     | '/'
+    | '/compatibility'
     | '/diagnostics'
     | '/diesel-commercial'
     | '/economy-drivability'
     | '/ecu-programming'
     | '/ecu-tuning'
+    | '/performance-lab'
+    | '/quote'
     | '/sound-features'
     | '/tcu-tuning'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CompatibilityRoute: typeof CompatibilityRoute
   DiagnosticsRoute: typeof DiagnosticsRoute
   DieselCommercialRoute: typeof DieselCommercialRoute
   EconomyDrivabilityRoute: typeof EconomyDrivabilityRoute
   EcuProgrammingRoute: typeof EcuProgrammingRoute
   EcuTuningRoute: typeof EcuTuningRoute
+  PerformanceLabRoute: typeof PerformanceLabRoute
+  QuoteRoute: typeof QuoteRoute
   SoundFeaturesRoute: typeof SoundFeaturesRoute
   TcuTuningRoute: typeof TcuTuningRoute
 }
@@ -141,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compatibility': {
+      id: '/compatibility'
+      path: '/compatibility'
+      fullPath: '/compatibility'
+      preLoaderRoute: typeof CompatibilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/diagnostics': {
@@ -178,6 +224,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EcuTuningRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/performance-lab': {
+      id: '/performance-lab'
+      path: '/performance-lab'
+      fullPath: '/performance-lab'
+      preLoaderRoute: typeof PerformanceLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quote': {
+      id: '/quote'
+      path: '/quote'
+      fullPath: '/quote'
+      preLoaderRoute: typeof QuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sound-features': {
       id: '/sound-features'
       path: '/sound-features'
@@ -197,11 +257,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CompatibilityRoute: CompatibilityRoute,
   DiagnosticsRoute: DiagnosticsRoute,
   DieselCommercialRoute: DieselCommercialRoute,
   EconomyDrivabilityRoute: EconomyDrivabilityRoute,
   EcuProgrammingRoute: EcuProgrammingRoute,
   EcuTuningRoute: EcuTuningRoute,
+  PerformanceLabRoute: PerformanceLabRoute,
+  QuoteRoute: QuoteRoute,
   SoundFeaturesRoute: SoundFeaturesRoute,
   TcuTuningRoute: TcuTuningRoute,
 }
