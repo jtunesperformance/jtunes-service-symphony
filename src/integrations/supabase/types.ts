@@ -14,7 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      quote_enquiries: {
+        Row: {
+          created_at: string
+          email: string
+          fingerprint: string
+          id: string
+          modifications: Json
+          name: string
+          notes: string | null
+          phone: string | null
+          postcode: string
+          preferred_contact: string
+          preferred_time: string | null
+          quote_summary: Json
+          services: Json
+          status: string
+          suburb: string
+          vehicle: Json
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          fingerprint: string
+          id?: string
+          modifications?: Json
+          name: string
+          notes?: string | null
+          phone?: string | null
+          postcode: string
+          preferred_contact?: string
+          preferred_time?: string | null
+          quote_summary?: Json
+          services?: Json
+          status?: string
+          suburb: string
+          vehicle?: Json
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          fingerprint?: string
+          id?: string
+          modifications?: Json
+          name?: string
+          notes?: string | null
+          phone?: string | null
+          postcode?: string
+          preferred_contact?: string
+          preferred_time?: string | null
+          quote_summary?: Json
+          services?: Json
+          status?: string
+          suburb?: string
+          vehicle?: Json
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
