@@ -22,13 +22,13 @@ export function SiteFooter() {
         <div>
           <p className="eyebrow mb-4">JTunes</p>
           <ul className="space-y-2 text-sm">
-            {[
+            {([
               ["/performance-lab", "Performance Lab"],
               ["/compatibility", "Vehicle Compatibility"],
               ["/quote", "Instant Quote"],
               ["/about", "About JTunes"],
               ["/contact", "Contact & Booking"],
-            ].map(([to, l]) => (
+            ] as const).map(([to, l]) => (
               <li key={to}><Link to={to} className="text-muted-foreground hover:text-foreground">{l}</Link></li>
             ))}
           </ul>

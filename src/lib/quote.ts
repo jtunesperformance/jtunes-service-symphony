@@ -5,7 +5,7 @@ export interface QuoteLine {
   label: string;
   kind: PriceKind;
   amount: number | null;
-  note?: string;
+  note?: string | undefined;
 }
 
 export interface QuoteResult {
