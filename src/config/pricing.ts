@@ -48,7 +48,7 @@ export const PRICES: Record<ServiceId, PriceEntry> = {
 
 /** Founding-client launch offer shown on JTunes' Instagram. Owner can switch off here. */
 export const LAUNCH_OFFER = {
-  active: true,
+  active: false,
   appliesTo: "ecuTcu" as ServiceId,
   price: 799,
   slots: 5,
