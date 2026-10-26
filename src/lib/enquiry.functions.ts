@@ -26,7 +26,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     if (data.website) return { ok: true as const, duplicate: false };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    const fingerprint = [data.email.toLowerCase(), data.vehicle.make, data.vehicle.model, [...data.services].sort().join(",")].join("|");
+    const fingerprint = [data.email.toLowerCase(), data.vehicle["make"], data.vehicle["model"], [...data.services].sort().join(",")].join("|");
     const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
     const { data: dup } = await supabaseAdmin
       .from("quote_enquiries")
@@ -36,7 +36,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       .limit(1);
     if (dup && dup.length) return { ok: true as const, duplicate: true };
 
-    const quote = calculateQuote(data.services, { compatibilityConfirmed: data.vehicle.compatibility === "confirmed" });
+    const quote = calculateQuote(data.services, { compatibilityConfirmed: data.vehicle["compatibility"] === "confirmed" });
     const { error } = await supabaseAdmin.from("quote_enquiries").insert({
       name: data.name,
       email: data.email,

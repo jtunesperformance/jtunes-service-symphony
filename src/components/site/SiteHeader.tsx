@@ -21,9 +21,9 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 md:px-8">
         <Link to="/" onClick={close} className="flex items-center" aria-label="JTunes Western Sydney home">
-          <img src={logo.url} alt="JTunes Western Sydney" className="h-12 w-auto" width={180} height={120} />
+          <img src={logo.url} alt="JTunes Western Sydney" className="h-[4.5rem] w-auto" width={180} height={120} />
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm lg:flex" aria-label="Main">
@@ -71,7 +71,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 lg:hidden" aria-label="Mobile">
+        <nav className="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 lg:hidden" aria-label="Mobile">
           <p className="eyebrow mt-6 mb-2">Services</p>
           {CATEGORIES.map((c) => (
             <Link key={c.slug} to={c.path} onClick={close} className="flex gap-3 border-b border-border py-3">

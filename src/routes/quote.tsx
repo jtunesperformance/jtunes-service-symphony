@@ -13,10 +13,12 @@ const ALL_SERVICES: ServiceId[] = ["stage1", "stage2", "stage3", "tcu", "ecuTcu"
 const ALWAYS_AVAILABLE: ServiceId[] = ["diagnostics", "programming", "recovery", "longTerm", "custom", "fleet", "stage3"];
 
 export const Route = createFileRoute("/quote")({
-  validateSearch: (s: Record<string, unknown>) => ({
-    service: typeof s.service === "string" ? (s.service as ServiceId) : undefined,
-    vehicle: typeof s.vehicle === "string" ? s.vehicle : undefined,
-  }),
+  validateSearch: (s: Record<string, unknown>): { service?: ServiceId; vehicle?: string } => {
+    const out: { service?: ServiceId; vehicle?: string } = {};
+    if (typeof s["service"] === "string") out.service = s["service"] as ServiceId;
+    if (typeof s["vehicle"] === "string") out.vehicle = s["vehicle"];
+    return out;
+  },
   head: () => ({
     meta: [
       { title: "Instant ECU Tuning Quote — JTunes Western Sydney" },
@@ -210,7 +212,7 @@ function QuotePage() {
               <div className="space-y-6 text-sm">
                 <Review title="Vehicle" rows={Object.entries(vehicleSummary).filter(([, v]) => v)} />
                 <Review title="Modifications & use" rows={Object.entries(mods).filter(([, v]) => v)} />
-                <Review title="Contact" rows={[["Name", details.name], ["Email", details.email], ["Phone", details.phone], ["Location", `${details.suburb} ${details.postcode}`], ["Preferred contact", details.preferredContact]].filter(([, v]) => v)} />
+                <Review title="Contact" rows={([["Name", details.name], ["Email", details.email], ["Phone", details.phone], ["Location", `${details.suburb} ${details.postcode}`], ["Preferred contact", details.preferredContact]] as [string, string][]).filter(([, v]) => v)} />
                 {status === "error" && <p className="border border-destructive p-3 text-destructive">{error}</p>}
               </div>
             )}

@@ -24,7 +24,7 @@ function Lab() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [fuel, setFuel] = useState("");
-  const [selected, setSelected] = useState(VEHICLES[0].id);
+  const [selected, setSelected] = useState(VEHICLES[0]!.id);
   const [stage, setStage] = useState<Stage>("stage1");
 
   const list = useMemo(
@@ -103,7 +103,7 @@ function Lab() {
   );
 }
 
-function Bar({ label, unit, factory, tuned, max }: { label: string; unit: string; factory: number | null; tuned?: number; max: number }) {
+function Bar({ label, unit, factory, tuned, max }: { label: string; unit: string; factory: number | null; tuned?: number | undefined; max: number }) {
   return (
     <div>
       <p className="eyebrow mb-2">{label}</p>

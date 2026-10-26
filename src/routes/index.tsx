@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Cpu, MapPin, ShieldCheck, Stethoscope } from "lucide-react";
 import hero from "@/assets/hero-garage.jpg";
-import poster from "@/assets/audi-poster.png.asset.json";
 import { CATEGORIES } from "@/data/services";
-import { formatAUD, LAUNCH_OFFER, PRICES, STANDARD_CHECKS } from "@/config/pricing";
+import { formatAUD, PRICES, STANDARD_CHECKS } from "@/config/pricing";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,22 +52,6 @@ function Home() {
           </dl>
         </div>
       </section>
-
-      {/* Launch offer */}
-      {LAUNCH_OFFER.active && (
-        <section className="border-b border-border">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.1fr_1fr] md:px-8">
-            <div>
-              <p className="eyebrow text-primary">Introductory price · limited launch offer</p>
-              <h2 className="mt-4 text-4xl font-black uppercase leading-none md:text-5xl">Founding {LAUNCH_OFFER.slots} clients</h2>
-              <p className="mt-4 text-xl">Stage 1 ECU & TCU tune — now only <span className="font-mono text-primary">{formatAUD(LAUNCH_OFFER.price)}</span></p>
-              <p className="mt-3 text-muted-foreground">Only {LAUNCH_OFFER.slots} founding slots. When they're gone, they're gone. Subject to ECU/TCU compatibility and file availability for your vehicle.</p>
-              <Link to="/quote" search={{ service: "ecuTcu" }} className="mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90">Claim a founding slot <ArrowRight className="h-4 w-4" /></Link>
-            </div>
-            <img src={poster.url} alt="JTunes founding clients offer poster featuring an Audi RS6" className="w-full border border-border" loading="lazy" width={1254} height={1254} />
-          </div>
-        </section>
-      )}
 
       {/* Pillars */}
       <section className="border-b border-border bg-graphite">
