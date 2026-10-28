@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import logo from "@/assets/jtunes-logo.png.asset.json";
 import { CATEGORIES } from "@/data/services";
+import { Button } from "@/components/ui/button";
 
 const MAIN = [
   { to: "/performance-lab", label: "Performance Lab" },
@@ -20,22 +21,22 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 md:px-8">
+    <header className="sticky top-0 z-50 border-b border-primary/50 bg-background/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8">
         <Link to="/" onClick={close} className="flex items-center" aria-label="JTunes Western Sydney home">
-          <img src={logo.url} alt="JTunes Western Sydney" className="h-[4.5rem] w-auto" width={180} height={120} />
+          <img src={logo.url} alt="JTunes Western Sydney" className="h-14 w-auto" width={180} height={120} />
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 text-xs font-bold uppercase lg:flex" aria-label="Main">
           <div className="relative">
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={() => setServices((v) => !v)}
               aria-expanded={services}
-              className="flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
+              className="h-auto gap-1 p-0 text-xs font-bold uppercase text-muted-foreground hover:bg-transparent hover:text-foreground"
             >
               Services <ChevronDown className="h-4 w-4" />
-            </button>
+            </Button>
             {services && (
               <div className="absolute left-0 top-9 w-[420px] border border-border bg-card p-2 shadow-2xl">
                 {CATEGORIES.map((c) => (
@@ -60,18 +61,16 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <Link to="/quote" className="bg-primary px-4 py-2 font-medium text-primary-foreground transition-opacity hover:opacity-90">
-            Instant quote
-          </Link>
+          <Button asChild className="rounded-sm text-xs font-bold uppercase"><Link to="/quote">Instant quote</Link></Button>
         </nav>
 
-        <button type="button" className="lg:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
+        <Button variant="ghost" size="icon" type="button" className="lg:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X /> : <Menu />}
-        </button>
+        </Button>
       </div>
 
       {open && (
-        <nav className="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 lg:hidden" aria-label="Mobile">
+        <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 lg:hidden" aria-label="Mobile">
           <p className="eyebrow mt-6 mb-2">Services</p>
           {CATEGORIES.map((c) => (
             <Link key={c.slug} to={c.path} onClick={close} className="flex gap-3 border-b border-border py-3">
@@ -85,9 +84,7 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <Link to="/quote" onClick={close} className="mt-6 block bg-primary py-3 text-center font-medium text-primary-foreground">
-            Get an instant quote
-          </Link>
+          <Button asChild className="mt-6 h-12 w-full rounded-sm"><Link to="/quote" onClick={close}>Get an instant quote</Link></Button>
         </nav>
       )}
     </header>
