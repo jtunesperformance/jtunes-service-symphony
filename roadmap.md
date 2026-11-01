@@ -1,5 +1,5 @@
 # JTunes roadmap
-- [ ] Expand screenshot-based service catalogue with researched descriptions and safeguards; verify pages and enquiry handoff
+- [x] Expand screenshot-based service catalogue with researched descriptions and safeguards; verify pages and enquiry handoff
 - [x] Design system + header/footer with logo + favicon
 - [x] All 15 pages, data-driven services
 - [x] Central pricing config + quote logic + tests
