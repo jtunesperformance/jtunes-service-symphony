@@ -18,11 +18,13 @@ import { Route as DieselCommercialRouteImport } from './routes/diesel-commercial
 import { Route as EconomyDrivabilityRouteImport } from './routes/economy-drivability'
 import { Route as EcuProgrammingRouteImport } from './routes/ecu-programming'
 import { Route as EcuTuningRouteImport } from './routes/ecu-tuning'
+import { Route as EmissionsSpecialistRouteImport } from './routes/emissions-specialist'
 import { Route as PerformanceLabRouteImport } from './routes/performance-lab'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as SoundFeaturesRouteImport } from './routes/sound-features'
 import { Route as TcuTuningRouteImport } from './routes/tcu-tuning'
+import { Route as TuningBundlesRouteImport } from './routes/tuning-bundles'
 import { Route as WarrantyRouteImport } from './routes/warranty'
 
 const IndexRoute = IndexRouteImport.update({
@@ -70,6 +72,11 @@ const EcuTuningRoute = EcuTuningRouteImport.update({
   path: '/ecu-tuning',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmissionsSpecialistRoute = EmissionsSpecialistRouteImport.update({
+  id: '/emissions-specialist',
+  path: '/emissions-specialist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PerformanceLabRoute = PerformanceLabRouteImport.update({
   id: '/performance-lab',
   path: '/performance-lab',
@@ -95,6 +102,11 @@ const TcuTuningRoute = TcuTuningRouteImport.update({
   path: '/tcu-tuning',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TuningBundlesRoute = TuningBundlesRouteImport.update({
+  id: '/tuning-bundles',
+  path: '/tuning-bundles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WarrantyRoute = WarrantyRouteImport.update({
   id: '/warranty',
   path: '/warranty',
@@ -111,11 +123,13 @@ export interface FileRoutesByFullPath {
   '/economy-drivability': typeof EconomyDrivabilityRoute
   '/ecu-programming': typeof EcuProgrammingRoute
   '/ecu-tuning': typeof EcuTuningRoute
+  '/emissions-specialist': typeof EmissionsSpecialistRoute
   '/performance-lab': typeof PerformanceLabRoute
   '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
   '/sound-features': typeof SoundFeaturesRoute
   '/tcu-tuning': typeof TcuTuningRoute
+  '/tuning-bundles': typeof TuningBundlesRoute
   '/warranty': typeof WarrantyRoute
 }
 export interface FileRoutesByTo {
@@ -128,11 +142,13 @@ export interface FileRoutesByTo {
   '/economy-drivability': typeof EconomyDrivabilityRoute
   '/ecu-programming': typeof EcuProgrammingRoute
   '/ecu-tuning': typeof EcuTuningRoute
+  '/emissions-specialist': typeof EmissionsSpecialistRoute
   '/performance-lab': typeof PerformanceLabRoute
   '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
   '/sound-features': typeof SoundFeaturesRoute
   '/tcu-tuning': typeof TcuTuningRoute
+  '/tuning-bundles': typeof TuningBundlesRoute
   '/warranty': typeof WarrantyRoute
 }
 export interface FileRoutesById {
@@ -146,11 +162,13 @@ export interface FileRoutesById {
   '/economy-drivability': typeof EconomyDrivabilityRoute
   '/ecu-programming': typeof EcuProgrammingRoute
   '/ecu-tuning': typeof EcuTuningRoute
+  '/emissions-specialist': typeof EmissionsSpecialistRoute
   '/performance-lab': typeof PerformanceLabRoute
   '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
   '/sound-features': typeof SoundFeaturesRoute
   '/tcu-tuning': typeof TcuTuningRoute
+  '/tuning-bundles': typeof TuningBundlesRoute
   '/warranty': typeof WarrantyRoute
 }
 export interface FileRouteTypes {
@@ -165,11 +183,13 @@ export interface FileRouteTypes {
     | '/economy-drivability'
     | '/ecu-programming'
     | '/ecu-tuning'
+    | '/emissions-specialist'
     | '/performance-lab'
     | '/privacy'
     | '/quote'
     | '/sound-features'
     | '/tcu-tuning'
+    | '/tuning-bundles'
     | '/warranty'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -182,11 +202,13 @@ export interface FileRouteTypes {
     | '/economy-drivability'
     | '/ecu-programming'
     | '/ecu-tuning'
+    | '/emissions-specialist'
     | '/performance-lab'
     | '/privacy'
     | '/quote'
     | '/sound-features'
     | '/tcu-tuning'
+    | '/tuning-bundles'
     | '/warranty'
   id:
     | '__root__'
@@ -199,11 +221,13 @@ export interface FileRouteTypes {
     | '/economy-drivability'
     | '/ecu-programming'
     | '/ecu-tuning'
+    | '/emissions-specialist'
     | '/performance-lab'
     | '/privacy'
     | '/quote'
     | '/sound-features'
     | '/tcu-tuning'
+    | '/tuning-bundles'
     | '/warranty'
   fileRoutesById: FileRoutesById
 }
@@ -217,11 +241,13 @@ export interface RootRouteChildren {
   EconomyDrivabilityRoute: typeof EconomyDrivabilityRoute
   EcuProgrammingRoute: typeof EcuProgrammingRoute
   EcuTuningRoute: typeof EcuTuningRoute
+  EmissionsSpecialistRoute: typeof EmissionsSpecialistRoute
   PerformanceLabRoute: typeof PerformanceLabRoute
   PrivacyRoute: typeof PrivacyRoute
   QuoteRoute: typeof QuoteRoute
   SoundFeaturesRoute: typeof SoundFeaturesRoute
   TcuTuningRoute: typeof TcuTuningRoute
+  TuningBundlesRoute: typeof TuningBundlesRoute
   WarrantyRoute: typeof WarrantyRoute
 }
 
@@ -290,6 +316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EcuTuningRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/emissions-specialist': {
+      id: '/emissions-specialist'
+      path: '/emissions-specialist'
+      fullPath: '/emissions-specialist'
+      preLoaderRoute: typeof EmissionsSpecialistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/performance-lab': {
       id: '/performance-lab'
       path: '/performance-lab'
@@ -325,6 +358,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TcuTuningRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tuning-bundles': {
+      id: '/tuning-bundles'
+      path: '/tuning-bundles'
+      fullPath: '/tuning-bundles'
+      preLoaderRoute: typeof TuningBundlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/warranty': {
       id: '/warranty'
       path: '/warranty'
@@ -345,11 +385,13 @@ const rootRouteChildren: RootRouteChildren = {
   EconomyDrivabilityRoute: EconomyDrivabilityRoute,
   EcuProgrammingRoute: EcuProgrammingRoute,
   EcuTuningRoute: EcuTuningRoute,
+  EmissionsSpecialistRoute: EmissionsSpecialistRoute,
   PerformanceLabRoute: PerformanceLabRoute,
   PrivacyRoute: PrivacyRoute,
   QuoteRoute: QuoteRoute,
   SoundFeaturesRoute: SoundFeaturesRoute,
   TcuTuningRoute: TcuTuningRoute,
+  TuningBundlesRoute: TuningBundlesRoute,
   WarrantyRoute: WarrantyRoute,
 }
 export const routeTree = rootRouteImport
