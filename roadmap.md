@@ -1,4 +1,5 @@
 # JTunes roadmap
+- [ ] Add learning guide for stages and features; remove voluntary warranty offer and verify navigation
 - [x] Expand screenshot-based service catalogue with researched descriptions and safeguards; verify pages and enquiry handoff
 - [x] Design system + header/footer with logo + favicon
 - [x] All 15 pages, data-driven services
