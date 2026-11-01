@@ -3,6 +3,8 @@ import { AlertTriangle } from "lucide-react";
 import { priceLabel, STANDARD_CHECKS } from "@/config/pricing";
 import { COMPATIBILITY_LABEL, categoryBySlug, type Compatibility } from "@/data/services";
 import { PageHero, Section } from "./PageHero";
+import { Button } from "@/components/ui/button";
+import { SERVICE_SOURCES } from "@/data/service-reference";
 
 const DOT: Record<Compatibility, string> = {
   confirmed: "bg-success",
@@ -35,30 +37,29 @@ export function ServicePage({ slug }: { slug: string }) {
       )}
 
       <Section>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-border">
-                <th className="eyebrow py-3 pr-4 font-normal">Service</th>
-                <th className="eyebrow py-3 pr-4 font-normal">Availability</th>
-                <th className="eyebrow py-3 text-right font-normal">Indicative price</th>
-              </tr>
-            </thead>
-            <tbody>
-              {cat.items.map((i) => (
-                <tr key={i.name} className="border-b border-border align-top">
-                  <td className="py-5 pr-4">
-                    <p className="font-semibold text-foreground">{i.name}</p>
-                    <p className="mt-1 max-w-xl text-muted-foreground">{i.description}</p>
-                    {i.prerequisites && <p className="mt-1 text-xs text-muted-foreground">Requires: {i.prerequisites}</p>}
-                    {i.legal && <p className="mt-1 text-xs text-warning">{i.legal}</p>}
-                  </td>
-                  <td className="py-5 pr-4"><CompatBadge c={i.compatibility} /></td>
-                  <td className="py-5 text-right font-mono text-foreground">{i.priceId ? priceLabel(i.priceId) : "Included / on request"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-2xl font-bold uppercase">Services & options</h2>
+          <span className="eyebrow">{String(cat.items.length).padStart(2, "0")} services · vehicle-specific</span>
+        </div>
+        <div className="divide-y divide-border border-y border-border">
+          {cat.items.map((i, index) => (
+            <article key={i.name} className="grid gap-5 py-7 md:grid-cols-[2rem_1fr_15rem] md:gap-6">
+              <span className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")}</span>
+              <div className="min-w-0">
+                <h3 className="text-lg font-bold">{i.name}</h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{i.description}</p>
+                {i.prerequisites && <p className="mt-3 text-xs leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">Before we proceed: </span>{i.prerequisites}</p>}
+                {i.legal && <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-warning"><AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />{i.legal}</p>}
+              </div>
+              <div className="flex flex-col items-start gap-3 md:items-end md:text-right">
+                <CompatBadge c={i.compatibility} />
+                <p className="font-mono text-sm">{i.priceId ? priceLabel(i.priceId) : i.assessmentOnly ? "Individual quote" : "Included / on request"}</p>
+                <Button asChild variant="link" className="h-auto px-0 text-xs">
+                  <Link to="/quote" search={i.priceId ? { service: i.priceId } : { service: "custom", request: i.name }}>Enquire about this service</Link>
+                </Button>
+              </div>
+            </article>
+          ))}
         </div>
         <p className="mt-4 text-xs text-muted-foreground">Prices are indicative AUD and not a confirmed final quote. A starting price is not a final price.</p>
       </Section>
@@ -89,9 +90,10 @@ export function ServicePage({ slug }: { slug: string }) {
           ))}
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link to="/quote" className="bg-primary px-6 py-3 font-medium text-primary-foreground hover:opacity-90">Get an instant quote</Link>
-          <Link to="/compatibility" className="border border-border px-6 py-3 hover:bg-accent">Check compatibility</Link>
+          <Button asChild size="lg"><Link to="/quote">Get an instant quote</Link></Button>
+          <Button asChild size="lg" variant="outline"><Link to="/compatibility">Check compatibility</Link></Button>
         </div>
+        {cat.sources && <div className="mt-12 border-t border-border pt-6"><p className="eyebrow">Technical & compliance references</p><ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3">{SERVICE_SOURCES.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground">{source.label}</a></li>)}</ul></div>}
       </Section>
     </>
   );

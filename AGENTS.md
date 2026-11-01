@@ -13,5 +13,6 @@
 - All customer prices live in src/config/pricing.ts; quote math lives in src/lib/quote.ts (tested). Why: one place to edit, no double-charging.
 - Internal business costs live only in src/config/internal-costs.server.ts and are never imported by client code. Why: must not be shown publicly.
 - Service catalogue and vehicle data are plain data modules (src/data/*) rendered by shared components. Why: add vehicles/services without UI rewrites.
+- Service reference expansions merge into the shared catalogue; specialist enquiry links preserve the requested service in quote notes without inventing retail prices. Why: catalogue and enquiry context stay aligned.
 - Homepage service tiles render from the shared service catalogue and link to existing service pages. Why: layout changes must not create a second service source.
 - Quote enquiries are written server-side (createServerFn + admin client) to quote_enquiries with honeypot and 10-minute duplicate check; table has no anon/authenticated access.

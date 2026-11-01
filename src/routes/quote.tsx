@@ -6,6 +6,7 @@ import { formatAUD, PRICES, priceLabel, type ServiceId } from "@/config/pricing"
 import { VEHICLES, type VehicleCategory } from "@/data/vehicles";
 import { calculateQuote } from "@/lib/quote";
 import { submitEnquiry } from "@/lib/enquiry.functions";
+import { Button } from "@/components/ui/button";
 
 const NOT_SURE = "__not_sure__";
 const CATEGORIES: VehicleCategory[] = ["Performance car", "Ute / 4WD", "Diesel car", "Commercial / truck"];
@@ -13,10 +14,11 @@ const ALL_SERVICES: ServiceId[] = ["stage1", "stage2", "stage3", "tcu", "ecuTcu"
 const ALWAYS_AVAILABLE: ServiceId[] = ["diagnostics", "programming", "recovery", "longTerm", "custom", "fleet", "stage3"];
 
 export const Route = createFileRoute("/quote")({
-  validateSearch: (s: Record<string, unknown>): { service?: ServiceId; vehicle?: string } => {
-    const out: { service?: ServiceId; vehicle?: string } = {};
+  validateSearch: (s: Record<string, unknown>): { service?: ServiceId; vehicle?: string; request?: string } => {
+    const out: { service?: ServiceId; vehicle?: string; request?: string } = {};
     if (typeof s["service"] === "string") out.service = s["service"] as ServiceId;
     if (typeof s["vehicle"] === "string") out.vehicle = s["vehicle"];
+    if (typeof s["request"] === "string") out.request = s["request"].slice(0, 160);
     return out;
   },
   head: () => ({
@@ -44,7 +46,7 @@ function QuotePage() {
   const [manual, setManual] = useState({ make: "", model: "", year: "", engine: "", transmission: "", ecu: "" });
   const [services, setServices] = useState<ServiceId[]>(search.service && PRICES[search.service] ? [search.service] : []);
   const [mods, setMods] = useState({ hardware: "Standard", intakeExhaust: "", turboFuel: "", existingTune: "No", fuel: "98 RON", use: "Daily driving" });
-  const [details, setDetails] = useState({ name: "", email: "", phone: "", suburb: "", postcode: "", preferredContact: "email" as "email" | "phone" | "sms", preferredTime: "", notes: "", website: "" });
+  const [details, setDetails] = useState({ name: "", email: "", phone: "", suburb: "", postcode: "", preferredContact: "email" as "email" | "phone" | "sms", preferredTime: "", notes: search.request ? `Requested service: ${search.request}` : "", website: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "dup" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -104,6 +106,7 @@ function QuotePage() {
     <>
       <PageHero eyebrow="Instant quote" title="Build your quote">Indicative pricing based on your vehicle and selected services. Standard pre- and post-tune checks are included in tuning prices — never added as fees.</PageHero>
       <Section>
+        {search.request && <p className="mb-6 border-l-2 border-primary pl-4 text-sm"><span className="eyebrow block mb-2">Specialist request</span>{search.request}<span className="mt-2 block text-xs text-muted-foreground">Individual assessment and legal suitability checks required before acceptance.</span></p>}
         <ol className="mb-10 grid grid-cols-5 gap-2 font-mono text-[0.65rem] uppercase tracking-wider">
           {STEPS.map((s, i) => (
             <li key={s} className={`border-t-2 pt-2 ${i <= step ? "border-primary text-foreground" : "border-border text-muted-foreground"}`}>
@@ -218,11 +221,11 @@ function QuotePage() {
             )}
 
             <div className="mt-10 flex justify-between">
-              <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)} className="border border-border px-5 py-3 disabled:opacity-30">Back</button>
+              <Button variant="outline" size="lg" type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</Button>
               {step < 4 ? (
-                <button type="button" disabled={!canNext} onClick={() => setStep(step + 1)} className="bg-primary px-6 py-3 font-semibold text-primary-foreground disabled:opacity-40">Continue</button>
+                <Button size="lg" type="button" disabled={!canNext} onClick={() => setStep(step + 1)}>Continue</Button>
               ) : (
-                <button type="button" disabled={status === "sending"} onClick={submit} className="bg-primary px-6 py-3 font-semibold text-primary-foreground disabled:opacity-40">{status === "sending" ? "Sending…" : "Send enquiry"}</button>
+                <Button size="lg" type="button" disabled={status === "sending"} onClick={submit}>{status === "sending" ? "Sending…" : "Send enquiry"}</Button>
               )}
             </div>
           </div>
@@ -247,7 +250,7 @@ function QuotePage() {
             {quote.includesStandardChecks && <p className="mt-4 flex items-center gap-2 text-xs text-success"><Check className="h-3.5 w-3.5" /> Standard pre- & post-tune checks included — $0</p>}
             <div className="mt-6 flex items-baseline justify-between border-t border-border pt-4">
               <span className="eyebrow">{quote.totalIsFrom ? "Starting from" : "Indicative total"}</span>
-              <span className="font-mono text-3xl">{formatAUD(quote.total)}</span>
+              <span className="font-mono text-3xl">{quote.total === 0 && quote.needsAssessment ? "Pending" : formatAUD(quote.total)}</span>
             </div>
             {quote.needsAssessment && <p className="mt-3 text-xs text-warning">Some items need manual assessment before a final price can be confirmed.</p>}
             <p className="mt-3 text-xs text-muted-foreground">Indicative AUD price — not a confirmed final quote. No booking or payment is made until JTunes confirms and you approve.</p>

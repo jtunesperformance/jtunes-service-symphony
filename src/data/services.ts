@@ -1,4 +1,5 @@
 import type { ServiceId } from "@/config/pricing";
+import { BUNDLE_ITEMS, EMISSIONS_ITEMS, SERVICE_EXPANSIONS } from "./service-reference";
 
 export type Compatibility = "confirmed" | "conditional" | "manual" | "not-offered";
 
@@ -20,6 +21,7 @@ export interface ServiceItem {
   exclusions?: string[];
   combinable?: boolean;
   legal?: string;
+  assessmentOnly?: boolean;
 }
 
 export interface ServiceCategory {
@@ -32,12 +34,13 @@ export interface ServiceCategory {
   items: ServiceItem[];
   faqs: { q: string; a: string }[];
   notice?: string;
+  sources?: boolean;
 }
 
 const CONDITIONAL_NOTE =
   "Availability depends on the exact vehicle, ECU/TCU hardware, software version, unlock requirements and file availability. Every request is checked before work is booked.";
 
-export const CATEGORIES: ServiceCategory[] = [
+const BASE_CATEGORIES: ServiceCategory[] = [
   {
     slug: "ecu",
     path: "/ecu-tuning",
@@ -164,4 +167,32 @@ export const CATEGORIES: ServiceCategory[] = [
   },
 ];
 
-export const categoryBySlug = (slug: string) => CATEGORIES.find((c) => c.slug === slug)!;
+export const CATEGORIES: ServiceCategory[] = [
+  ...BASE_CATEGORIES.map((category) => ({
+    ...category,
+    sources: true,
+    items: [...category.items, ...(SERVICE_EXPANSIONS[category.slug] ?? []).map((item) => ({ ...item, assessmentOnly: !item.priceId }))],
+  })),
+  {
+    slug: "bundles", path: "/tuning-bundles", code: "08", title: "Tuning Bundles",
+    short: "ECU + TCU packages and individually assessed petrol or diesel combinations.",
+    intro: "Plan the engine, transmission and any supported extras together. We check every component against your vehicle, intended use and legal requirements before confirming a package.",
+    notice: "A supplier bundle is not proof of vehicle compatibility or road legality. Required emissions controls must remain functional on road vehicles.",
+    items: [{ name: "Stage 1 ECU + TCU package", priceId: "ecuTcu", compatibility: "conditional", description: "Coordinated engine and transmission calibration, with included standard pre- and post-tune checks and no double-charging." }, ...BUNDLE_ITEMS.map((item) => ({ ...item, assessmentOnly: true }))],
+    faqs: [{ q: "Can I choose the exact supplier bundle?", a: "We assess the requested combination before accepting it. DECAT, DPF, EGR and AdBlue defeat combinations are not offered for road vehicles. Supported alternatives receive an individual quote." }], sources: true,
+  },
+  {
+    slug: "emissions", path: "/emissions-specialist", code: "09", title: "Emissions & Specialist Assessment",
+    short: "DPF, EGR, AdBlue, GPF, catalyst and secondary-air request assessment.",
+    intro: "Understand the systems behind your request before choosing work. We review fault information, vehicle configuration and intended use; code suppression or emissions deletion is not a substitute for repair.",
+    notice: "We do not remove or disable required emissions controls for road vehicles. An off-road or competition label is not automatic permission: specialist requests require a legal suitability review before acceptance.",
+    items: EMISSIONS_ITEMS.map((item) => ({ ...item, assessmentOnly: true, legal: "Required emissions equipment must remain fitted and functional for road use." })),
+    faqs: [{ q: "Does 'solution' mean deletion?", a: "Not necessarily. We first establish the fault and lawful scope. Supplier menu names do not establish road legality, and removing equipment or hiding warnings does not repair the cause." }, { q: "Can you guarantee my modified vehicle is road legal?", a: "No. Requirements depend on the exact vehicle and modification. A qualified vehicle certifier may be needed. Check NSW EPA and Transport for NSW requirements before proceeding." }], sources: true,
+  },
+];
+
+export const categoryBySlug = (slug: string): ServiceCategory => {
+  const category = CATEGORIES.find((c) => c.slug === slug);
+  if (!category) throw new Error(`Unknown service category: ${slug}`);
+  return category;
+};

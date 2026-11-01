@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Cpu, MapPin, ShieldCheck, Stethoscope } from "lucide-react";
+import { ArrowRight, Cpu, MapPin, ShieldCheck, Stethoscope, Gauge, Volume2, Wrench, Layers, Leaf, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero-garage.jpg";
 import { CATEGORIES } from "@/data/services";
@@ -25,6 +25,8 @@ const PILLARS = [
   { icon: ShieldCheck, title: "30-day workmanship warranty", text: "Clear written terms covering our workmanship. Read exactly what's covered." },
   { icon: MapPin, title: "We come to you", text: "Mobile service throughout Western Sydney. Tell us your suburb and we'll confirm availability." },
 ];
+
+const SERVICE_ICONS = { ecu: Cpu, tcu: Gauge, economy: Leaf, sound: Volume2, programming: Wrench, diagnostics: Stethoscope, diesel: Truck, bundles: Layers, emissions: ShieldCheck };
 
 function Home() {
   return (
@@ -88,17 +90,19 @@ function Home() {
           <div className="mb-10 max-w-2xl">
             <p className="eyebrow">Service catalogue</p>
             <h2 className="mt-4 text-4xl font-black uppercase leading-none">Our services</h2>
-            <p className="mt-4 text-muted-foreground">Every service is matched to your exact vehicle. If we can't verify compatibility, we'll tell you — and assess it manually rather than guess.</p>
+            <p className="mt-4 text-muted-foreground">Petrol and diesel tuning, TCU / DSG calibration, sound options, ECU recovery and specialist assessment. Every request is checked against your exact vehicle and intended use.</p>
           </div>
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CATEGORIES.map((c) => (
+            {CATEGORIES.map((c) => {
+              const Icon = SERVICE_ICONS[c.slug as keyof typeof SERVICE_ICONS] ?? Cpu;
+              return (
               <li key={c.slug} className="group flex flex-col rounded-sm border border-border bg-background p-6 transition-colors hover:border-primary">
-                <div className="flex items-center justify-between"><Cpu className="h-7 w-7 text-primary" /><span className="font-mono text-xs text-muted-foreground">{c.code}</span></div>
+                <div className="flex items-center justify-between"><Icon className="h-7 w-7 text-primary" /><span className="font-mono text-xs text-muted-foreground">{c.code}</span></div>
                 <h3 className="mt-6 text-xl font-bold uppercase leading-snug">{c.title}</h3>
                 <p className="mb-6 mt-3 text-sm text-muted-foreground">{c.short}</p>
                 <Button asChild variant="link" className="mt-auto justify-start px-0"><Link to={c.path}>Explore service <ArrowRight className="transition-transform group-hover:translate-x-1" /></Link></Button>
               </li>
-            ))}
+            );})}
           </ol>
         </div>
       </section>

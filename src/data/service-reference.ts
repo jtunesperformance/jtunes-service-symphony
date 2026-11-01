@@ -48,6 +48,10 @@ export const BUNDLE_ITEMS: ServiceItem[] = [
 ];
 
 export const SERVICE_SOURCES = [
-  { label: "NSW EPA — vehicle emissions", url: "https://www.epa.nsw.gov.au/Your-environment/Air/Reducing-vehicle-emissions" },
-  { label: "AutoTuner — technical support", url: "https://help.autotuner.com/en/" },
+  { label: "NSW EPA — vehicle emissions", url: "https://www.epa.nsw.gov.au/Your-environment/Air/reducing-motor-vehicle-emissions" },
+  { label: "NSW — Clean Air Regulation", url: "https://legislation.nsw.gov.au/view/html/inforce/current/sl-2022-0811" },
+  { label: "AutoTuner — bench access", url: "https://www.autotuner.com/pages/flash-method/bench-patch" },
+  { label: "AutoTuner — boot access", url: "https://www.autotuner.com/pages/flash-method/boot" },
+  { label: "APR — application-specific DSG tuning", url: "https://www.goapr.com/products/software/tcu_upgrade/parts/TCU-DQ381-MQB" },
+  { label: "Haltech — launch control", url: "https://www.haltech.com/news-events/how-launch-control-works/" },
 ];
