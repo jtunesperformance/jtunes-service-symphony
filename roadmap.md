@@ -1,4 +1,5 @@
 # JTunes roadmap
+- [ ] Diagnose preview loading error and verify homepage loads
 - [ ] Add learning guide for stages and features; remove voluntary warranty offer and verify navigation
 - [ ] Add reviews/testimonials section in the current JTunes design — genuine review text or source link needed
 - [x] Expand screenshot-based service catalogue with researched descriptions and safeguards; verify pages and enquiry handoff
