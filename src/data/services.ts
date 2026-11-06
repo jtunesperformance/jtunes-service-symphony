@@ -61,7 +61,7 @@ const BASE_CATEGORIES: ServiceCategory[] = [
     ],
     faqs: [
       { q: "How much power will I gain?", a: "It depends on your exact engine, ECU, hardware and fuel. Where we hold a verified estimate for your application we will show it; otherwise we will tell you honestly that we don't." },
-      { q: "Will tuning affect my manufacturer warranty?", a: "It can. Check your warranty and insurance terms before tuning. We do not claim tuning has no effect on warranty." },
+      { q: "Should I tell my insurer about tuning?", a: "Yes. Tell your insurer about modifications and check the applicable vehicle requirements before proceeding." },
       { q: "Are the pre- and post-tune checks extra?", a: "No. Standard pre-tune and immediate post-tune checks are included in the tuning price." },
     ],
   },

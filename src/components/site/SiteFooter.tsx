@@ -24,6 +24,7 @@ export function SiteFooter() {
           <ul className="space-y-2 text-sm">
             {([
               ["/performance-lab", "Performance Lab"],
+              ["/learn", "Tuning Learning Guide"],
               ["/compatibility", "Vehicle Compatibility"],
               ["/quote", "Instant Quote"],
               ["/about", "About JTunes"],
@@ -36,7 +37,7 @@ export function SiteFooter() {
         <div>
           <p className="eyebrow mb-4">Policies</p>
           <ul className="space-y-2 text-sm">
-            <li><Link to="/warranty" className="text-muted-foreground hover:text-foreground">Warranty & Terms</Link></li>
+            <li><Link to="/terms" className="text-muted-foreground hover:text-foreground">Service Terms</Link></li>
             <li><Link to="/privacy" className="text-muted-foreground hover:text-foreground">Privacy Policy</Link></li>
           </ul>
         </div>

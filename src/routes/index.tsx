@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero-garage.jpg";
 import { CATEGORIES } from "@/data/services";
 import { priceLabel, STANDARD_CHECKS } from "@/config/pricing";
+import { ReviewsSection } from "@/components/site/ReviewsSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/")({
 const PILLARS = [
   { icon: Cpu, title: "ECU & TCU tuning", text: "For compatible vehicles, using professional AutoTuner equipment. Subject to ECU/TCU compatibility and file availability." },
   { icon: Stethoscope, title: "Checks included", text: "Pre-tune health scan and post-tune verification are part of the tuning price — never an extra line on your quote." },
-  { icon: ShieldCheck, title: "30-day workmanship warranty", text: "Clear written terms covering our workmanship. Read exactly what's covered." },
+  { icon: ShieldCheck, title: "Compatibility first", text: "Your exact vehicle, ECU and software are assessed before work is booked." },
   { icon: MapPin, title: "We come to you", text: "Mobile service throughout Western Sydney. Tell us your suburb and we'll confirm availability." },
 ];
 
@@ -50,7 +51,7 @@ function Home() {
           </div>
           <dl className="mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-border pt-5 font-mono">
             <div><dt className="eyebrow">Stage 1 ECU</dt><dd className="mt-1 text-lg text-foreground md:text-2xl">{priceLabel("stage1")}</dd></div>
-            <div><dt className="eyebrow">Warranty</dt><dd className="mt-1 text-lg text-foreground md:text-2xl">30 days</dd></div>
+            <div><dt className="eyebrow">Service</dt><dd className="mt-1 text-lg text-foreground md:text-2xl">Mobile</dd></div>
             <div><dt className="eyebrow">Checks</dt><dd className="mt-1 text-lg text-foreground md:text-2xl">Included</dd></div>
           </dl>
         </div>
@@ -122,6 +123,8 @@ function Home() {
       </section>
 
       {/* CTA */}
+      <section className="mx-auto max-w-7xl px-4 py-16 md:px-8"><p className="eyebrow">Learn about tuning</p><h2 className="mt-4 text-3xl font-black uppercase md:text-4xl">Know what goes into your tune.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Stage 1, 2 and 3. Engine and transmission calibration. Sound, driving features and specialist work — explained before you choose.</p><Button asChild variant="link" className="mt-5 px-0"><Link to="/learn">Explore the learning guide <ArrowRight /></Link></Button></section>
+      <ReviewsSection />
       <section className="mx-auto max-w-7xl px-4 py-20 text-center md:px-8">
         <h2 className="text-4xl font-black uppercase md:text-5xl">Performance is a journey.</h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">Tell us about your vehicle and get an indicative price in under two minutes.</p>

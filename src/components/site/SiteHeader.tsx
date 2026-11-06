@@ -6,6 +6,7 @@ import { CATEGORIES } from "@/data/services";
 import { Button } from "@/components/ui/button";
 
 const MAIN = [
+  { to: "/learn", label: "Learn" },
   { to: "/performance-lab", label: "Performance Lab" },
   { to: "/compatibility", label: "Compatibility" },
   { to: "/about", label: "About" },
@@ -79,7 +80,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <p className="eyebrow mt-6 mb-2">JTunes</p>
-          {[...MAIN, { to: "/warranty", label: "Warranty & Terms" } as const].map((l) => (
+          {[...MAIN, { to: "/terms", label: "Service Terms" } as const].map((l) => (
             <Link key={l.to} to={l.to} onClick={close} className="block border-b border-border py-3">
               {l.label}
             </Link>
