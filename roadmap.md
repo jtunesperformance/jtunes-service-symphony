@@ -1,6 +1,7 @@
 # JTunes roadmap
-- [ ] Add learning guide for stages and features; remove voluntary warranty offer and verify navigation
-- [ ] Add reviews/testimonials section in the current JTunes design — genuine review text or source link needed
+- [ ] Preview access error — homepage works in a fresh local browser; external preview requires Lovable sign-in (HTTP 401), user's preview access remains unverified
+- [x] Add learning guide for stages and features; remove voluntary warranty offer and verify navigation
+- [x] Add sourced Google reviews/testimonials section in the current JTunes design
 - [x] Expand screenshot-based service catalogue with researched descriptions and safeguards; verify pages and enquiry handoff
 - [x] Design system + header/footer with logo + favicon
 - [x] All 15 pages, data-driven services

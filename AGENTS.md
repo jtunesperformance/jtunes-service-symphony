@@ -16,3 +16,6 @@
 - Service reference expansions merge into the shared catalogue; specialist enquiry links preserve the requested service in quote notes without inventing retail prices. Why: catalogue and enquiry context stay aligned.
 - Homepage service tiles render from the shared service catalogue and link to existing service pages. Why: layout changes must not create a second service source.
 - Quote enquiries are written server-side (createServerFn + admin client) to quote_enquiries with honeypot and 10-minute duplicate check; table has no anon/authenticated access.
+- Learning feature explanations reuse the shared service catalogue, with beginner definitions in a separate data module. Why: education stays aligned with offered services.
+- Reviews are attributed, dated public-source excerpts, not live-synced ratings or invented testimonials. Why: preserve accuracy and provenance.
+- The legacy warranty URL redirects permanently to service terms. Why: preserve published links without keeping the removed offer.
