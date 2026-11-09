@@ -1,4 +1,7 @@
 # JTunes roadmap
+- [ ] Guided AI vehicle chat: one conversation saved in browser
+- [ ] Show prices only for ECU tunes and ECU + TCU packages; separate burbles from pops & bangs
+- [ ] Configure Netlify deployment without changing existing styling
 - [ ] Preview access error — homepage works in a fresh local browser; external preview requires Lovable sign-in (HTTP 401), user's preview access remains unverified
 - [x] Add learning guide for stages and features; remove voluntary warranty offer and verify navigation
 - [x] Add sourced Google reviews/testimonials section in the current JTunes design
