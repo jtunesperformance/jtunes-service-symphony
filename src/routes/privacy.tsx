@@ -16,6 +16,7 @@ export const Route = createFileRoute("/privacy")({
 });
 
 const ITEMS: [string, string][] = [
+  ["AI vehicle guide", "Your conversation is saved in this browser and sent to Lovable AI when you request a response. Avoid sensitive information. You can clear the conversation in the guide. It is not an enquiry until you submit the enquiry form."],
   ["What we collect", "Your name, email, optional phone number, suburb and postcode, vehicle details, selected services, modifications and any notes you send through our quote form."],
   ["Why", "To assess compatibility, prepare a quote, contact you and provide the service you request."],
   ["Storage & security", "Enquiries are stored in a secured database that is not publicly accessible. We do not sell your information."],

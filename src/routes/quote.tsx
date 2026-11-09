@@ -106,6 +106,7 @@ function QuotePage() {
     <>
       <PageHero eyebrow="Instant quote" title="Build your quote">Indicative pricing based on your vehicle and selected services. Standard pre- and post-tune checks are included in tuning prices — never added as fees.</PageHero>
       <Section>
+        <Button asChild variant="outline" className="mb-6"><Link to="/vehicle-guide">Talk to the AI vehicle guide</Link></Button>
         {search.request && <p className="mb-6 border-l-2 border-primary pl-4 text-sm"><span className="eyebrow block mb-2">Specialist request</span>{search.request}<span className="mt-2 block text-xs text-muted-foreground">Individual assessment and legal suitability checks required before acceptance.</span></p>}
         <ol className="mb-10 grid grid-cols-5 gap-2 font-mono text-[0.65rem] uppercase tracking-wider">
           {STEPS.map((s, i) => (

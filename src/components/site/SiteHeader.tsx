@@ -6,6 +6,7 @@ import { CATEGORIES } from "@/data/services";
 import { Button } from "@/components/ui/button";
 
 const MAIN = [
+  { to: "/vehicle-guide", label: "Vehicle guide" },
   { to: "/learn", label: "Learn" },
   { to: "/performance-lab", label: "Performance Lab" },
   { to: "/compatibility", label: "Compatibility" },
