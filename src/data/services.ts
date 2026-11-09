@@ -106,7 +106,8 @@ const BASE_CATEGORIES: ServiceCategory[] = [
     intro: "Every feature here is conditional on vehicle compatibility, hardware, ECU support and applicable law. Not every feature is available for every vehicle.",
     notice: "Features are offered only where lawful for your intended use and supported by your exact ECU.",
     items: [
-      { name: "Pops & bangs / overrun burble", priceId: "sound", compatibility: "conditional", description: "Vehicle-specific; must comply with noise and road-use rules.", legal: "Excessive noise can breach NSW road rules." },
+      { name: "Pops & bangs", priceId: "sound", compatibility: "conditional", description: "A separately selected overrun sound calibration for suitable petrol engines, subject to hardware, noise and emissions checks.", legal: "Excessive noise can breach NSW road rules." },
+      { name: "Burbles", priceId: "burbles", compatibility: "conditional", description: "A separate overrun crackle or burble request, assessed for your preferred character and exact vehicle. Not automatically included with pops & bangs.", legal: "Noise, emissions and exhaust-temperature suitability must be assessed." },
       { name: "Launch control", priceId: "feature", compatibility: "conditional", description: "Where supported by the ECU." },
       { name: "Flat-foot shifting", priceId: "feature", compatibility: "conditional", description: "Supported manual applications only." },
       { name: "Rev limiter options", priceId: "feature", compatibility: "conditional", description: "Within safe engine limits." },
