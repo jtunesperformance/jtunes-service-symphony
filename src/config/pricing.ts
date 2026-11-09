@@ -13,6 +13,7 @@ export type ServiceId =
   | "ecuTcu"
   | "economy"
   | "sound"
+  | "burbles"
   | "feature"
   | "diagnostics"
   | "programming"
@@ -33,13 +34,14 @@ export const PRICES: Record<ServiceId, PriceEntry> = {
   stage1: { label: "Stage 1 ECU tune", kind: "fixed", amount: 799, includesStandardChecks: true },
   stage2: { label: "Stage 2 ECU tune", kind: "from", amount: 999, includesStandardChecks: true, note: "Hardware and extra work may require an individual quote." },
   stage3: { label: "Stage 3 / custom ECU build", kind: "quote", amount: null, includesStandardChecks: true },
-  tcu: { label: "TCU / transmission calibration", kind: "from", amount: 599, includesStandardChecks: true },
+  tcu: { label: "TCU / transmission calibration", kind: "quote", amount: null, includesStandardChecks: true },
   ecuTcu: { label: "Stage 1 ECU + TCU package", kind: "fixed", amount: 1199, includesStandardChecks: true },
-  economy: { label: "Economy / drivability calibration", kind: "from", amount: 499, includesStandardChecks: true },
-  sound: { label: "Sound calibration add-on", kind: "from", amount: 199, includesStandardChecks: false, note: "Vehicle-specific and subject to applicable law." },
-  feature: { label: "Specialist feature add-on (e.g. launch control)", kind: "from", amount: 199, includesStandardChecks: false, note: "Vehicle-specific." },
-  diagnostics: { label: "Extensive diagnostic fault investigation", kind: "from", amount: 149, includesStandardChecks: false, note: "Separate from the standard checks included in tuning. Only quoted when genuinely needed." },
-  programming: { label: "ECU programming / reflashing", kind: "from", amount: 249, includesStandardChecks: false },
+  economy: { label: "Economy / drivability calibration", kind: "quote", amount: null, includesStandardChecks: true },
+  sound: { label: "Pops & bangs", kind: "quote", amount: null, includesStandardChecks: false, note: "Vehicle-specific and subject to applicable law." },
+  burbles: { label: "Burbles", kind: "quote", amount: null, includesStandardChecks: false, note: "Separate from pops & bangs; vehicle-specific and subject to applicable law." },
+  feature: { label: "Specialist feature add-on (e.g. launch control)", kind: "quote", amount: null, includesStandardChecks: false, note: "Vehicle-specific." },
+  diagnostics: { label: "Extensive diagnostic fault investigation", kind: "quote", amount: null, includesStandardChecks: false, note: "Separate from the standard checks included in tuning. Only quoted when genuinely needed." },
+  programming: { label: "ECU programming / reflashing", kind: "quote", amount: null, includesStandardChecks: false },
   recovery: { label: "ECU recovery, cloning or replacement-module work", kind: "quote", amount: null, includesStandardChecks: false },
   fleet: { label: "Fleet / commercial work", kind: "quote", amount: null, includesStandardChecks: true },
   longTerm: { label: "Long-Term Tune Health Check", kind: "contact", amount: null, includesStandardChecks: false, note: "Contact us for package pricing." },

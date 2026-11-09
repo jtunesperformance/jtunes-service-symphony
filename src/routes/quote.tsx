@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 
 const NOT_SURE = "__not_sure__";
 const CATEGORIES: VehicleCategory[] = ["Performance car", "Ute / 4WD", "Diesel car", "Commercial / truck"];
-const ALL_SERVICES: ServiceId[] = ["stage1", "stage2", "stage3", "tcu", "ecuTcu", "economy", "sound", "feature", "diagnostics", "programming", "recovery", "fleet", "longTerm", "custom"];
+const ALL_SERVICES = Object.keys(PRICES) as ServiceId[];
 const ALWAYS_AVAILABLE: ServiceId[] = ["diagnostics", "programming", "recovery", "longTerm", "custom", "fleet", "stage3"];
 
 export const Route = createFileRoute("/quote")({
@@ -58,7 +58,7 @@ function QuotePage() {
   const available = (id: ServiceId): "ok" | "assess" | "hidden" => {
     if (ALWAYS_AVAILABLE.includes(id)) return id === "longTerm" ? "ok" : "assess";
     if (!vehicle) return "assess";
-    if (!vehicle.services.includes(id)) return "hidden";
+    if (!vehicle.services.includes(id)) return id === "burbles" && vehicle.services.includes("sound") ? "assess" : "hidden";
     return vehicle.compatibility === "confirmed" ? "ok" : "assess";
   };
 
@@ -106,6 +106,7 @@ function QuotePage() {
     <>
       <PageHero eyebrow="Instant quote" title="Build your quote">Indicative pricing based on your vehicle and selected services. Standard pre- and post-tune checks are included in tuning prices — never added as fees.</PageHero>
       <Section>
+        <Button asChild variant="outline" className="mb-6"><Link to="/vehicle-guide">Talk to the AI vehicle guide</Link></Button>
         {search.request && <p className="mb-6 border-l-2 border-primary pl-4 text-sm"><span className="eyebrow block mb-2">Specialist request</span>{search.request}<span className="mt-2 block text-xs text-muted-foreground">Individual assessment and legal suitability checks required before acceptance.</span></p>}
         <ol className="mb-10 grid grid-cols-5 gap-2 font-mono text-[0.65rem] uppercase tracking-wider">
           {STEPS.map((s, i) => (
@@ -247,10 +248,10 @@ function QuotePage() {
                 ))}
               </ul>
             )}
-            {quote.includesStandardChecks && <p className="mt-4 flex items-center gap-2 text-xs text-success"><Check className="h-3.5 w-3.5" /> Standard pre- & post-tune checks included — $0</p>}
+            {quote.includesStandardChecks && <p className="mt-4 flex items-center gap-2 text-xs text-success"><Check className="h-3.5 w-3.5" /> Standard pre- & post-tune checks included</p>}
             <div className="mt-6 flex items-baseline justify-between border-t border-border pt-4">
-              <span className="eyebrow">{quote.totalIsFrom ? "Starting from" : "Indicative total"}</span>
-              <span className="font-mono text-3xl">{quote.total === 0 && quote.needsAssessment ? "Pending" : formatAUD(quote.total)}</span>
+              <span className="eyebrow">{quote.needsAssessment && quote.total > 0 ? "Priced services subtotal" : quote.totalIsFrom ? "Starting from" : "Indicative total"}</span>
+              <span className="font-mono text-3xl">{quote.total === 0 ? "Pending" : formatAUD(quote.total)}</span>
             </div>
             {quote.needsAssessment && <p className="mt-3 text-xs text-warning">Some items need manual assessment before a final price can be confirmed.</p>}
             <p className="mt-3 text-xs text-muted-foreground">Indicative AUD price — not a confirmed final quote. No booking or payment is made until JTunes confirms and you approve.</p>

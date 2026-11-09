@@ -27,7 +27,9 @@ import { Route as SoundFeaturesRouteImport } from './routes/sound-features'
 import { Route as TcuTuningRouteImport } from './routes/tcu-tuning'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TuningBundlesRouteImport } from './routes/tuning-bundles'
+import { Route as VehicleGuideRouteImport } from './routes/vehicle-guide'
 import { Route as WarrantyRouteImport } from './routes/warranty'
+import { Route as ApiPublicVehicleChatRouteImport } from './routes/api/public/vehicle-chat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -119,9 +121,19 @@ const TuningBundlesRoute = TuningBundlesRouteImport.update({
   path: '/tuning-bundles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VehicleGuideRoute = VehicleGuideRouteImport.update({
+  id: '/vehicle-guide',
+  path: '/vehicle-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WarrantyRoute = WarrantyRouteImport.update({
   id: '/warranty',
   path: '/warranty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVehicleChatRoute = ApiPublicVehicleChatRouteImport.update({
+  id: '/api/public/vehicle-chat',
+  path: '/api/public/vehicle-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -144,7 +156,9 @@ export interface FileRoutesByFullPath {
   '/tcu-tuning': typeof TcuTuningRoute
   '/terms': typeof TermsRoute
   '/tuning-bundles': typeof TuningBundlesRoute
+  '/vehicle-guide': typeof VehicleGuideRoute
   '/warranty': typeof WarrantyRoute
+  '/api/public/vehicle-chat': typeof ApiPublicVehicleChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -165,7 +179,9 @@ export interface FileRoutesByTo {
   '/tcu-tuning': typeof TcuTuningRoute
   '/terms': typeof TermsRoute
   '/tuning-bundles': typeof TuningBundlesRoute
+  '/vehicle-guide': typeof VehicleGuideRoute
   '/warranty': typeof WarrantyRoute
+  '/api/public/vehicle-chat': typeof ApiPublicVehicleChatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -187,7 +203,9 @@ export interface FileRoutesById {
   '/tcu-tuning': typeof TcuTuningRoute
   '/terms': typeof TermsRoute
   '/tuning-bundles': typeof TuningBundlesRoute
+  '/vehicle-guide': typeof VehicleGuideRoute
   '/warranty': typeof WarrantyRoute
+  '/api/public/vehicle-chat': typeof ApiPublicVehicleChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -210,7 +228,9 @@ export interface FileRouteTypes {
     | '/tcu-tuning'
     | '/terms'
     | '/tuning-bundles'
+    | '/vehicle-guide'
     | '/warranty'
+    | '/api/public/vehicle-chat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -231,7 +251,9 @@ export interface FileRouteTypes {
     | '/tcu-tuning'
     | '/terms'
     | '/tuning-bundles'
+    | '/vehicle-guide'
     | '/warranty'
+    | '/api/public/vehicle-chat'
   id:
     | '__root__'
     | '/'
@@ -252,7 +274,9 @@ export interface FileRouteTypes {
     | '/tcu-tuning'
     | '/terms'
     | '/tuning-bundles'
+    | '/vehicle-guide'
     | '/warranty'
+    | '/api/public/vehicle-chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -274,7 +298,9 @@ export interface RootRouteChildren {
   TcuTuningRoute: typeof TcuTuningRoute
   TermsRoute: typeof TermsRoute
   TuningBundlesRoute: typeof TuningBundlesRoute
+  VehicleGuideRoute: typeof VehicleGuideRoute
   WarrantyRoute: typeof WarrantyRoute
+  ApiPublicVehicleChatRoute: typeof ApiPublicVehicleChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -405,11 +431,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TuningBundlesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vehicle-guide': {
+      id: '/vehicle-guide'
+      path: '/vehicle-guide'
+      fullPath: '/vehicle-guide'
+      preLoaderRoute: typeof VehicleGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/warranty': {
       id: '/warranty'
       path: '/warranty'
       fullPath: '/warranty'
       preLoaderRoute: typeof WarrantyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/vehicle-chat': {
+      id: '/api/public/vehicle-chat'
+      path: '/api/public/vehicle-chat'
+      fullPath: '/api/public/vehicle-chat'
+      preLoaderRoute: typeof ApiPublicVehicleChatRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -434,7 +474,9 @@ const rootRouteChildren: RootRouteChildren = {
   TcuTuningRoute: TcuTuningRoute,
   TermsRoute: TermsRoute,
   TuningBundlesRoute: TuningBundlesRoute,
+  VehicleGuideRoute: VehicleGuideRoute,
   WarrantyRoute: WarrantyRoute,
+  ApiPublicVehicleChatRoute: ApiPublicVehicleChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

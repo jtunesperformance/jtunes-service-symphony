@@ -33,6 +33,7 @@ describe("quote pricing rules", () => {
 
   it("extensive diagnostics are only charged when selected", () => {
     expect(calculateQuote(["stage2"]).lines.some((l) => l.id === "diagnostics")).toBe(false);
-    expect(calculateQuote(["stage2", "diagnostics"]).total).toBe(999 + 149);
+    expect(calculateQuote(["stage2", "diagnostics"]).total).toBe(999);
+    expect(calculateQuote(["stage2", "diagnostics"]).needsAssessment).toBe(true);
   });
 });

@@ -19,3 +19,5 @@
 - Learning feature explanations reuse the shared service catalogue, with beginner definitions in a separate data module. Why: education stays aligned with offered services.
 - Reviews are attributed, dated public-source excerpts, not live-synced ratings or invented testimonials. Why: preserve accuracy and provenance.
 - The legacy warranty URL redirects permanently to service terms. Why: preserve published links without keeping the removed offer.
+- The vehicle guide uses AI SDK UI-message streaming with one browser-saved conversation and a public same-origin server endpoint; the existing enquiry form remains the submission boundary. Why: keep chat guidance separate from accepted enquiries.
+- Netlify adapter replaces Nitro hosting while preserving the template plugins and dist/client output. Why: support the requested deployment target without duplicate adapters.
