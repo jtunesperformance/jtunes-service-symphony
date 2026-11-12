@@ -1,4 +1,5 @@
 # JTunes roadmap
+- [ ] Replace multi-step quote wizard with single-page any-car enquiry and direct owner delivery
 - [ ] Guided AI vehicle chat: one conversation saved in browser
 - [ ] Show prices only for ECU tunes and ECU + TCU packages; separate burbles from pops & bangs
 - [ ] Configure Netlify deployment without changing existing styling
