@@ -1,9 +1,10 @@
 # JTunes roadmap
-- [ ] Replace multi-step quote wizard with single-page any-car enquiry and direct owner delivery
-- [ ] Guided AI vehicle chat: one conversation saved in browser
-- [ ] Show prices only for ECU tunes and ECU + TCU packages; separate burbles from pops & bangs
-- [ ] Configure Netlify deployment without changing existing styling
-- [ ] Preview access error — homepage works in a fresh local browser; external preview requires Lovable sign-in (HTTP 401), user's preview access remains unverified
+- [x] Replace multi-step quote wizard with single-page any-car enquiry; submission verified in Cloud and test row removed
+- [ ] Automatic owner delivery — needs recipient email and verified sender domain; questions skipped, no emails configured
+- [x] Guided AI vehicle chat: one conversation saved in browser; live follow-up and reload verified
+- [x] Show prices only for ECU tunes and ECU + TCU packages; separate burbles from pops & bangs
+- [x] Configure Netlify plugin and dist/client settings without changing existing styling; actual Netlify deployment/output unverified
+- [ ] User preview access — compilation error resolved, fresh browser loads without errors; user tab did not respond to inspection
 - [x] Add learning guide for stages and features; remove voluntary warranty offer and verify navigation
 - [x] Add sourced Google reviews/testimonials section in the current JTunes design
 - [x] Expand screenshot-based service catalogue with researched descriptions and safeguards; verify pages and enquiry handoff
