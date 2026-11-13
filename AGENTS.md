@@ -21,3 +21,4 @@
 - The legacy warranty URL redirects permanently to service terms. Why: preserve published links without keeping the removed offer.
 - The vehicle guide uses AI SDK UI-message streaming with one browser-saved conversation and a public same-origin server endpoint; the existing enquiry form remains the submission boundary. Why: keep chat guidance separate from accepted enquiries.
 - Netlify adapter replaces Nitro hosting while preserving the template plugins and dist/client output. Why: support the requested deployment target without duplicate adapters.
+- Quote enquiries use a single-page free-text vehicle form rather than catalogue-gated steps. Why: accept any vehicle without implying verified compatibility.
