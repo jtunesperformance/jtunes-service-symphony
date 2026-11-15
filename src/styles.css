@@ -191,6 +191,12 @@
   }
 }
 
+@media (max-width: 767px) {
+  .editorial-fade {
+    background: linear-gradient(90deg, var(--background) 0%, oklch(0.13 0.004 260 / 82%) 55%, oklch(0.13 0.004 260 / 38%) 100%);
+  }
+}
+
 @layer base {
   ::selection {
     background: var(--color-primary);
