@@ -1,5 +1,5 @@
 # JTunes roadmap
-- [ ] Polish homepage imagery, visual hierarchy, service tiles, shared page headings and navigation; verify desktop and mobile
+- [x] Polish homepage imagery, visual hierarchy, service tiles, shared page headings and navigation; desktop/mobile images and quote navigation verified
 - [x] Replace multi-step quote wizard with single-page any-car enquiry; submission verified in Cloud and test row removed
 - [ ] Automatic owner delivery — needs recipient email and verified sender domain; questions skipped, no emails configured
 - [x] Guided AI vehicle chat: one conversation saved in browser; live follow-up and reload verified
