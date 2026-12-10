@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -20,54 +20,55 @@ export type Database = {
           email: string
           fingerprint: string
           id: string
-          modifications: Json
+          modifications: NonNullable<Json>
           name: string
           notes: string | null
           phone: string | null
           postcode: string
           preferred_contact: string
           preferred_time: string | null
-          quote_summary: Json
-          services: Json
+          quote_summary: NonNullable<Json>
+          services: NonNullable<Json>
           status: string
           suburb: string
-          vehicle: Json
+          vehicle: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
           fingerprint: string
           id?: string
-          modifications?: Json
+          modifications?: NonNullable<Json>
           name: string
           notes?: string | null
           phone?: string | null
           postcode: string
           preferred_contact?: string
           preferred_time?: string | null
-          quote_summary?: Json
-          services?: Json
+          quote_summary?: NonNullable<Json>
+          services?: NonNullable<Json>
           status?: string
           suburb: string
-          vehicle?: Json
+          vehicle?: NonNullable<Json>
         }
         Update: {
           created_at?: string
           email?: string
           fingerprint?: string
           id?: string
-          modifications?: Json
+          modifications?: NonNullable<Json>
           name?: string
           notes?: string | null
           phone?: string | null
           postcode?: string
           preferred_contact?: string
           preferred_time?: string | null
-          quote_summary?: Json
-          services?: Json
+          quote_summary?: NonNullable<Json>
+          services?: NonNullable<Json>
           status?: string
           suburb?: string
-          vehicle?: Json
+          vehicle?: NonNullable<Json>
         }
         Relationships: []
       }
